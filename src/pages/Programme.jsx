@@ -23,7 +23,7 @@ export default function Programme() {
           <p className="kicker">Venue</p>
           <h3 className="panel__title">{event.venue}</h3>
           <p>{event.venueAddress}</p>
-          <p className="small-caps mb-3">Dress code: <Todo>{event.dressCode}</Todo></p>
+          <p className="small-caps mb-3">Dress code: {event.dressCode}</p>
           <AddToCalendar />
         </div>
       </div>

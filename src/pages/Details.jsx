@@ -4,6 +4,8 @@ import SectionHead from '../components/SectionHead.jsx'
 import RsvpForm from '../components/RsvpForm.jsx'
 import AddToCalendar from '../components/AddToCalendar.jsx'
 import Todo from '../components/Todo.jsx'
+import PaymentDetails from '../components/PaymentDetails.jsx'
+import Sponsorship from '../components/Sponsorship.jsx'
 
 export default function Details() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(event.mapQuery)}&output=embed`
@@ -37,7 +39,7 @@ export default function Details() {
             </div>
             <div className="col-lg-7 reveal">
               <div className="map">
-                <iframe title="Map to Millennium Park, Abuja" src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                <iframe title={`Map to ${event.venue}`} src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
               </div>
             </div>
           </div>
@@ -54,24 +56,26 @@ export default function Details() {
             </Accordion.Item>
             <Accordion.Item eventKey="1">
               <Accordion.Header>Is there a dress code?</Accordion.Header>
-              <Accordion.Body><Todo>{event.dressCode}</Todo></Accordion.Body>
+              <Accordion.Body>{event.dressCode}.</Accordion.Body>
             </Accordion.Item>
             <Accordion.Item eventKey="2">
               <Accordion.Header>Can I buy the book at the event?</Accordion.Header>
               <Accordion.Body>
-                {purchase.note} Formats: <Todo>{purchase.formats}</Todo>. Price: <Todo>{purchase.price}</Todo>.
+                Yes. {purchase.note} The book costs <strong>{purchase.price}</strong>, and you can also get your copy online now:
+                <PaymentDetails compact />
               </Accordion.Body>
             </Accordion.Item>
             <Accordion.Item eventKey="3">
               <Accordion.Header>Who do I contact?</Accordion.Header>
               <Accordion.Body>
-                Phone: <Todo>{contact.phone}</Todo><br />
-                Email: <Todo>{contact.email}</Todo>
+                Phone / WhatsApp: <a href={`tel:${contact.phone}`}>{contact.phone}</a><br />
+                Email: <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </Accordion.Body>
             </Accordion.Item>
           </Accordion>
         </div>
       </section>
+      <Sponsorship />
     </>
   )
 }

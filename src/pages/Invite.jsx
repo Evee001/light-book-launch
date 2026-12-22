@@ -4,6 +4,7 @@ import Fleuron from '../components/Fleuron.jsx'
 import Countdown from '../components/Countdown.jsx'
 import SectionHead from '../components/SectionHead.jsx'
 import Gallery from '../components/Gallery.jsx'
+import Sponsorship from '../components/Sponsorship.jsx'
 
 export default function Invite() {
   return (
@@ -14,8 +15,8 @@ export default function Invite() {
           <article className="card-invite reveal">
             <p className="kicker kicker--gold">{event.venue} · {event.city}</p>
             <p className="invite-lead">
-              With grateful hearts, the LIGHT Book Launch Team<br />
-              requests the honour of your presence<br />
+              With a grateful heart, we hereby request<br />
+              the honor of your presence<br />
               at the launch of
             </p>
             <h1 className="invite-title">LIGHT</h1>
@@ -79,6 +80,8 @@ export default function Invite() {
           <div className="reveal"><Gallery /></div>
         </div>
       </section>
+
+      <Sponsorship />
 
       <section className="section section--green thanks">
         <div className="container text-center">

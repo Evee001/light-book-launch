@@ -1,6 +1,6 @@
 import { book, purchase } from '../config.js'
 import SectionHead from '../components/SectionHead.jsx'
-import Todo from '../components/Todo.jsx'
+import PaymentDetails from '../components/PaymentDetails.jsx'
 
 const parts = [
   { n: 'I', name: 'The Awakening', text: 'Recognising your uniqueness, becoming aware of your identity and understanding the pressures that can dim your light.' },
@@ -50,12 +50,10 @@ export default function Book() {
               <dl className="facts">
                 <div><dt>Author</dt><dd>{book.authorFull}</dd></div>
                 <div><dt>ISBN</dt><dd>{book.isbn}</dd></div>
-                <div><dt>Formats</dt><dd><Todo>{purchase.formats}</Todo></dd></div>
-                <div><dt>Price</dt><dd><Todo>{purchase.price}</Todo></dd></div>
+                <div><dt>Formats</dt><dd>{purchase.formats}</dd></div>
+                <div><dt>Price</dt><dd>{purchase.price}</dd></div>
               </dl>
-              {purchase.link
-                ? <a className="btn btn-gold btn-lg mt-2" href={purchase.link} target="_blank" rel="noopener">Get your copy</a>
-                : <p className="small-caps mt-2"><span className="todo">Purchase link coming soon</span> · {purchase.note}</p>}
+              <PaymentDetails />
             </div>
           </div>
         </div>
